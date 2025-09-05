@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You ❤️</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      font-size: 1.5rem;
+      background: rgba(0,0,0,0.2);
+      padding: 5px 0;
+      z-index: 1000;
+    }
+    .hearts span {
+      margin: 0 5px;
+      animation: floatHearts 3s infinite alternate;
+    }
+    @keyframes floatHearts {
+      from { transform: translateY(0); }
+      to { transform: translateY(-5px); }
+    }
+
+    #music-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+    #music-overlay button {
+      padding: 15px 25px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 10px;
+      background: #ff69b4;
+      color: white;
+      cursor: pointer;
+    }
+
+    .gif-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 200px; /* bigger */
+      z-index: 500;
+    }
+    .gif-container img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    .nav-buttons button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      background: #87cefa;
+      color: white;
+      transition: background 0.3s;
+    }
+    .nav-buttons button:hover {
+      background: #4682b4;
+    }
+  </style>
+</head>
+<body>
+  <!-- Music -->
+  <audio id="bg-music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Music Overlay -->
+  <div id="music-overlay">
+    <button onclick="startMusic()">Play Music 🎶</button>
+  </div>
+
+  <!-- Hearts -->
+  <div class="hearts">
+    <span>❤️</span><span>💖</span><span>💕</span><span>💘</span><span>💞</span>
+  </div>
+
+  <!-- GIF -->
+  <div class="gif-container">
+    <img id="page-gif" src="https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif" alt="Cute gif">
+  </div>
+
+  <!-- Pages -->
+  <div class="container">
+    <div id="page1" class="page active card">
+      <h1>For Jaewon the Girl I Really, Really Like 💕</h1>
+      <p>Hey babe, I’ve been taking some coding lessons so I made this website page for you with code :D</p>
+      <p>From the very first moment, being with you made me feel like a kid again. I can laugh, be goofy, and I don’t have to hide anything. You give me that kid feeling fr.</p>
+      <div class="nav-buttons">
+        <span></span>
+        <button onclick="showPage(2)">Next ➡️</button>
+      </div>
+    </div>
+
+    <div id="page2" class="page card">
+      <h2>Reason #1</h2>
+      <p>You let me be myself and you’re so supportive — entertaining my silly thoughts and supporting my crazy goals. The best part is… you’re yourself too. Together we just *fit* perfectly. :p</p>
+      <div class="nav-buttons">
+        <button onclick="showPage(1)">⬅️ Back</button>
+        <button onclick="showPage(3)">Next ➡️</button>
+      </div>
+    </div>
+
+    <div id="page3" class="page card">
+      <h2>Reason #2</h2>
+      <p>Our personalities are the best match — me, the INTP, and you, the ENFJ. It’s like we’re puzzle pieces made to lock together. Where I go quiet, you shine. Where you panic, I analyze.</p>
+      <div class="nav-buttons">
+        <button onclick="showPage(2)">⬅️ Back</button>
+        <button onclick="showPage(4)">Next ➡️</button>
+      </div>
+    </div>
+
+    <div id="page4" class="page card">
+      <h1>You & Me Forever 💖</h1>
+      <p>I don’t just really like you. I *really, really* like you. I think that’s love. So I love you.  
+         You make life brighter, easier, and so much fun.  
+         I’m grateful for every second we share — and this is only the beginning. 🌸</p>
+      <div class="nav-buttons">
+        <button onclick="showPage(3)">⬅️ Back</button>
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const music = document.getElementById("bg-music");
+    music.volume = 0.7; // semi-max
+    const overlay = document.getElementById("music-overlay");
+
+    // GIFs array with larger last gif
+    const gifs = [
+      "https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif", // page1
+      "https://media.giphy.com/media/v6aOjy0Qo1fIA/giphy.gif", // page2
+      "https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif", // page3
+      "https://media.giphy.com/media/13borq7Zo2kulO/giphy.gif"  // page4 (bigger one)
+    ];
+
+    function startMusic() {
+      music.play().then(() => {
+        overlay.style.display = "none";
+      }).catch(err => {
+        console.log("Autoplay blocked:", err);
+      });
+    }
+
+    function showPage(num) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById("page" + num).classList.add("active");
+      document.getElementById("page-gif").src = gifs[num-1];
+
+      // Special case: make last GIF extra large
+      if (num === 4) {
+        document.querySelector(".gif-container").style.width = "250px";
+      } else {
+        document.querySelector(".gif-container").style.width = "200px";
+      }
+    }
+  </script>
+</body>
+</html>
